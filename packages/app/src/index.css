@@ -1,0 +1,285 @@
+@import "tailwindcss";
+/* The apps build from their own folders, so name this package's source for Tailwind to scan. */
+@source ".";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --radius: 0.5rem;
+  --topbar-height: 52px;
+  --background: oklch(99.2% 0 0);
+  --foreground: oklch(21% 0.006 285.885);
+  --card: #ffffff;
+  --popover: #ffffff;
+  --sidebar: oklch(98.5% 0 0);
+  --sidebar-row-selected: #ffffff;
+  --primary: oklch(0.488 0.217 264);
+  --primary-foreground: #ffffff;
+  --muted: oklch(98.5% 0 0);
+  --muted-foreground: oklch(55.2% 0.016 285.938);
+  --accent: oklch(96.7% 0.001 286.375);
+  --border: oklch(92% 0.004 286.32);
+  --input: oklch(87.1% 0.006 286.286);
+  --ring: var(--primary);
+  --message-surface: color-mix(in srgb, oklch(92% 0.004 286.32) 55%, oklch(96.7% 0.001 286.375));
+  --success: oklch(59.6% 0.145 163.225);
+  /* Unpublished work: the dot and "Not published yet". */
+  --warning: oklch(64.6% 0.17 52);
+  --destructive: oklch(57.7% 0.245 27.325);
+  --added: oklch(52.7% 0.154 150.069);
+  --removed: oklch(50.5% 0.213 27.518);
+  --added-bg: color-mix(in srgb, var(--added) 10%, transparent);
+  --removed-bg: color-mix(in srgb, var(--removed) 10%, transparent);
+  --scrollbar-thumb: rgb(217 217 217);
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: #000000;
+    --foreground: oklch(97% 0 0);
+    --card: color-mix(in srgb, oklch(14.5% 0 0) 97%, #ffffff);
+    --popover: var(--card);
+    --sidebar: var(--card);
+    --sidebar-row-selected: color-mix(in srgb, #ffffff 6%, transparent);
+    --primary: oklch(0.571 0.21 264);
+    --muted: color-mix(in srgb, #ffffff 3%, transparent);
+    --muted-foreground: oklch(70.8% 0 0);
+    --accent: color-mix(in srgb, #ffffff 5%, transparent);
+    --border: color-mix(in srgb, #ffffff 8%, transparent);
+    --input: color-mix(in srgb, #ffffff 11%, transparent);
+    --message-surface: color-mix(in srgb, oklch(14.5% 0 0) 92%, #ffffff);
+    --added: oklch(79.2% 0.209 151.711);
+    --removed: oklch(70.4% 0.191 22.216);
+    --added-bg: color-mix(in srgb, var(--added) 12%, transparent);
+    --removed-bg: color-mix(in srgb, var(--removed) 14%, transparent);
+    --scrollbar-thumb: rgb(255 255 255 / 30%);
+    --warning: oklch(75% 0.16 60);
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-popover: var(--popover);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-row-selected: var(--sidebar-row-selected);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-message: var(--message-surface);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-destructive: var(--destructive);
+  --color-added: var(--added);
+  --color-removed: var(--removed);
+  --color-added-bg: var(--added-bg);
+  --color-removed-bg: var(--removed-bg);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+::selection {
+  background: color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  letter-spacing: -0.006em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Rendered and edited documents share one look. */
+.doc {
+  font-size: 15px;
+  line-height: 1.65;
+}
+.doc :is(h1, h2, h3, h4, h5, h6) {
+  font-weight: 650;
+  line-height: 1.25;
+  margin: 1.4em 0 0.5em;
+}
+.doc h1 { font-size: 1.85rem; }
+.doc h2 { font-size: 1.4rem; }
+.doc h3 { font-size: 1.15rem; }
+.doc > :first-child { margin-top: 0; }
+.doc :is(p, ul, ol, blockquote, pre, table) { margin: 0 0 0.8em; }
+.doc ul { list-style: disc; padding-left: 1.5em; }
+.doc ol { list-style: decimal; padding-left: 1.5em; }
+.doc li > p { margin: 0; }
+.doc ul[data-type="taskList"] { list-style: none; padding-left: 0.2em; }
+.doc ul[data-type="taskList"] li { display: flex; gap: 0.5em; align-items: flex-start; }
+.doc ul[data-type="taskList"] li > label { margin-top: 0.25em; }
+.doc ul[data-type="taskList"] li > div { flex: 1; }
+.doc blockquote { border-left: 3px solid var(--border); padding-left: 1em; color: var(--muted-foreground); }
+.doc a { color: var(--primary); text-decoration: underline; }
+.doc code { font-family: var(--font-mono); font-size: 0.88em; background: var(--accent); border-radius: 4px; padding: 0.1em 0.3em; }
+.doc pre { background: var(--accent); border-radius: 8px; padding: 0.8em 1em; overflow-x: auto; }
+.doc pre code { background: none; padding: 0; }
+.doc table { border-collapse: collapse; width: 100%; }
+.doc :is(th, td) { border: 1px solid var(--border); padding: 0.35em 0.6em; vertical-align: top; text-align: left; }
+.doc th { font-weight: 600; background: var(--muted); }
+.doc :is(th, td) > p { margin: 0; }
+.doc hr { border: 0; border-top: 1px solid var(--border); margin: 1.5em 0; }
+.doc img { max-width: 100%; }
+.ProseMirror { outline: none; min-height: 60vh; }
+.ProseMirror .selectedCell { background: color-mix(in oklab, var(--primary) 14%, transparent); }
+
+/* Agent replies use the document styles, scaled down. */
+.doc.chat :is(h1, h2, h3, h4) { font-size: 1em; margin: 1em 0 0.4em; }
+.doc.chat :is(p, ul, ol, blockquote, pre, table) { margin-bottom: 0.6em; }
+.doc.chat > :last-child { margin-bottom: 0; }
+
+/* Badges and inline images sit in the text; Tailwind's reset makes images blocks. */
+.doc img { display: inline-block; vertical-align: middle; }
+.doc p > img:only-child { display: block; }
+.doc a:has(> img) { text-decoration: none; }
+
+/* Frosted floating surfaces, such as the details card. */
+.glass {
+  background: color-mix(in srgb, var(--popover) 82%, transparent);
+  backdrop-filter: blur(14px) saturate(1.14);
+  -webkit-backdrop-filter: blur(14px) saturate(1.14);
+  border: 1px solid var(--border);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 4%),
+    0 8px 24px -8px rgb(0 0 0 / 12%);
+}
+@media (prefers-color-scheme: dark) {
+  .glass {
+    background: color-mix(in srgb, var(--popover) 88%, transparent);
+    box-shadow: 0 8px 32px -8px rgb(0 0 0 / 60%);
+  }
+}
+
+/* Behind images, so transparent areas are visible. */
+.checkerboard {
+  background-color: var(--background);
+  background-image:
+    linear-gradient(45deg, var(--accent) 25%, transparent 25%),
+    linear-gradient(-45deg, var(--accent) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, var(--accent) 75%),
+    linear-gradient(-45deg, transparent 75%, var(--accent) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+/* Code highlighting (highlight.js classes), in the app's palette. */
+.hljs-comment, .hljs-quote { color: var(--muted-foreground); font-style: italic; }
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in, .hljs-type { color: oklch(0.5 0.2 300); }
+.hljs-string, .hljs-attr-value, .hljs-template-string, .hljs-regexp { color: oklch(0.52 0.14 150); }
+.hljs-number, .hljs-literal, .hljs-symbol, .hljs-bullet { color: oklch(0.55 0.16 55); }
+.hljs-title, .hljs-section, .hljs-function .hljs-title { color: oklch(0.5 0.18 255); }
+.hljs-attr, .hljs-attribute, .hljs-variable, .hljs-property { color: oklch(0.52 0.13 220); }
+.hljs-meta, .hljs-tag { color: var(--muted-foreground); }
+.hljs-addition { color: var(--added); background: var(--added-bg); }
+.hljs-deletion { color: var(--removed); background: var(--removed-bg); }
+@media (prefers-color-scheme: dark) {
+  .hljs-keyword, .hljs-selector-tag, .hljs-built_in, .hljs-type { color: oklch(0.75 0.14 300); }
+  .hljs-string, .hljs-attr-value, .hljs-template-string, .hljs-regexp { color: oklch(0.8 0.13 150); }
+  .hljs-number, .hljs-literal, .hljs-symbol, .hljs-bullet { color: oklch(0.8 0.13 65); }
+  .hljs-title, .hljs-section, .hljs-function .hljs-title { color: oklch(0.78 0.12 255); }
+  .hljs-attr, .hljs-attribute, .hljs-variable, .hljs-property { color: oklch(0.8 0.1 220); }
+}
+.doc pre[data-mermaid] { background: none; padding: 0; text-align: center; white-space: normal; }
+.doc pre[data-mermaid="drawn"] { font-family: var(--font-sans, ui-sans-serif, system-ui, sans-serif); font-size: 16px; }
+.doc pre[data-mermaid] svg { max-width: 100%; height: auto; }
+
+/* Presentation slides: the document styles, larger. */
+.doc.slide { font-size: clamp(18px, 2.2vw, 30px); line-height: 1.5; }
+.doc.slide h1 { font-size: 2.4em; margin-top: 0; }
+.doc.slide h2 { font-size: 1.7em; margin-top: 0; border: 0; }
+.doc.slide pre { font-size: 0.7em; }
+
+/* Printing a document prints only the copy printArticle puts at the end of the body. */
+#print-root { display: none; }
+@media print {
+  @page { margin: 18mm 16mm; }
+  body > *:not(#print-root) { display: none !important; }
+  html, body { background: white !important; height: auto !important; overflow: visible !important; }
+  #print-root { display: block; color: black; font-size: 11pt; max-width: none; }
+  #print-root a { color: inherit; text-decoration: underline; }
+  #print-root pre, #print-root table, #print-root img, #print-root svg { break-inside: avoid; }
+  #print-root h1, #print-root h2, #print-root h3 { break-after: avoid; }
+}
+
+.ProseMirror .wiki-link { color: var(--primary); text-decoration: underline; text-decoration-color: color-mix(in oklab, var(--primary) 40%, transparent); text-underline-offset: 3px; cursor: text; }
+
+/* Icons drawn in a light and a dark version: show the one that matches the system theme. */
+.theme-dark-only {
+  display: none;
+}
+@media (prefers-color-scheme: dark) {
+  .theme-light-only {
+    display: none;
+  }
+  .theme-dark-only {
+    display: block;
+  }
+}
+
+/* The agent's suggestions, shown in the document until accepted or rejected. */
+.suggestion-review ins {
+  text-decoration: none;
+  color: var(--added);
+  background: var(--added-bg);
+  border-radius: 3px;
+  padding: 0.05em 0.1em;
+}
+.suggestion-review del {
+  color: var(--removed);
+  background: var(--removed-bg);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  border-radius: 3px;
+  padding: 0.05em 0.1em;
+}
+.suggestion-review .suggestion-added,
+.suggestion-review .suggestion-removed {
+  border-left: 3px solid var(--added);
+  background: var(--added-bg);
+  border-radius: 6px;
+  padding: 0.25em 0.75em;
+  margin: 0.5em 0;
+}
+.suggestion-review .suggestion-removed {
+  border-left-color: var(--removed);
+  background: var(--removed-bg);
+  text-decoration: line-through;
+  opacity: 0.85;
+}
+/* Each list item is its own unit (so it can be its own suggestion); close the gaps between them. */
+.suggestion-review .list-unit ul,
+.suggestion-review .list-unit ol {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+.suggestion-review .list-unit:has(+ .list-unit) li {
+  margin-bottom: 0.25em;
+}
+.suggestion-review .list-unit:not(:has(+ .list-unit)) {
+  margin-bottom: 1em;
+}

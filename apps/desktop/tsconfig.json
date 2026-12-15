@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "ES2023",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "types": ["vite/client"],
+    "paths": {
+      "@unfold/app": ["../../packages/app/src/index.ts"],
+      "@unfold/app/index.css": ["../../packages/app/src/index.css"],
+      "@unfold/app/*": ["../../packages/app/src/lib/*.ts"]
+    }
+  },
+  "include": ["src", "shared", "vite.config.mts", "../../packages/app/src/vendor.d.ts"]
+}

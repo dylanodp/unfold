@@ -1,0 +1,6 @@
+# Cloudflare Pages project. The static app is built to dist/; functions/ holds the sign-in
+# endpoints and the link-preview renderer. Set GITHUB_CLIENT_ID and GITHUB_CLIENT_SECRET in the
+# Pages project settings (see README).
+name = "unfold"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-01"

@@ -1,0 +1,25 @@
+{
+  "name": "@unfold/desktop",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Unfold as a desktop app: the same UI over a folder on this computer.",
+  "main": "dist-electron/electron/main.js",
+  "scripts": {
+    "dev": "tsc -p tsconfig.electron.json && concurrently -k \"vite\" \"electron . --dev\"",
+    "build": "tsc -p tsconfig.electron.json && vite build",
+    "start": "electron .",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.electron.json --noEmit",
+    "package": "npm run build && electron-builder --dir"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "concurrently": "^10.1.0",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "page.unfoldthis.desktop",
+    "productName": "Unfold",
+    "files": ["dist-electron", "dist-renderer"]
+  }
+}
