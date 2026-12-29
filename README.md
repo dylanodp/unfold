@@ -94,8 +94,33 @@ One UI, two apps:
   `dist/` at the root, which is what Cloudflare Pages deploys together with `functions/`.
 - `apps/desktop` is the desktop app (Electron): a main process that reads folders on this computer
   and runs git, and a window that shows the same UI. It is new and has not been run yet; see
-  [DESKTOP-TODO.md](DESKTOP-TODO.md).
+  [The desktop app](#the-desktop-app).
 - `functions/` and `wrangler.toml` stay at the root because the Pages project builds from there.
+
+## The desktop app
+
+```sh
+npm install                 # at the root; the desktop app uses these packages too
+cd apps/desktop
+npm install                 # Electron
+npm run dev                 # window with live reload
+npm run build && npm start  # the built app, served from unfold://app/
+```
+
+The window opens on the demo workspace. **File > Open Folder** adds a folder as a workspace.
+
+Not ready for daily use: a commit stays on this computer and is not pushed, API keys sit in the
+window's storage, the page has no Content-Security-Policy yet, and Windows and Linux are untested.
+
+Good to know when you change it:
+
+- `apps/desktop` is deliberately not an npm workspace, so the web deploy never downloads Electron.
+  It finds `packages/app` through aliases in `vite.config.mts` and `tsconfig.json`.
+- `apps/desktop/src/setup.ts` must stay the first import in `main.tsx`: the stores read storage as
+  they load, so the platform has to be set before they are imported.
+- Files under `packages/app` that load assets by pattern (`import.meta.glob`) must use paths
+  relative to the file. A path starting with `/` points at whichever app is building and finds
+  nothing, silently. Tailwind likewise needs the `@source "."` line in `index.css`.
 
 ## Contributing
 
